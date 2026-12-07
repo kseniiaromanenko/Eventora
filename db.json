@@ -1,0 +1,193 @@
+{
+  "events": [
+    {
+      "id": "1",
+      "title": "React Conference Berlin",
+      "description": "A conference for React developers with talks about modern frontend development.",
+      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+      "date": "2027-01-20T10:00:00",
+      "location": "Berlin Congress Center",
+      "category": "conference",
+      "price": 49,
+      "maxParticipants": 200,
+      "availableSpots": 85
+    },
+    {
+      "id": "2",
+      "title": "TypeScript Workshop",
+      "description": "A practical workshop covering TypeScript types, interfaces and generics.",
+      "image": "https://images.unsplash.com/photo-1524178232363-1fb2b075b655",
+      "date": "2027-02-05T09:30:00",
+      "location": "Digital Hub Hamburg",
+      "category": "workshop",
+      "price": 79,
+      "maxParticipants": 30,
+      "availableSpots": 11
+    },
+    {
+      "id": "3",
+      "title": "Frontend Career Seminar",
+      "description": "Learn how to build a portfolio and prepare for frontend developer interviews.",
+      "image": "https://images.unsplash.com/photo-1528605248644-14dd04022da1",
+      "date": "2027-02-18T17:00:00",
+      "location": "Online",
+      "category": "seminar",
+      "price": 0,
+      "maxParticipants": 100,
+      "availableSpots": 64
+    },
+    {
+      "id": "4",
+      "title": "Tech Networking Night",
+      "description": "Meet developers, designers and technology companies from across Germany.",
+      "image": "https://images.unsplash.com/photo-1517457373958-b7bdd4587205",
+      "date": "2027-03-12T18:30:00",
+      "location": "Factory Berlin",
+      "category": "networking",
+      "price": 15,
+      "maxParticipants": 120,
+      "availableSpots": 0
+    },
+    {
+      "id": "5",
+      "title": "JavaScript Performance Workshop",
+      "description": "Improve the speed of modern web applications through profiling, code splitting and practical optimization techniques.",
+      "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3",
+      "date": "2027-03-25T09:00:00",
+      "location": "Code Academy Munich",
+      "category": "workshop",
+      "price": 89,
+      "maxParticipants": 25,
+      "availableSpots": 9
+    },
+    {
+      "id": "6",
+      "title": "Women in Tech Networking",
+      "description": "An evening for sharing experiences, building professional connections and supporting women in technology.",
+      "image": "https://images.unsplash.com/photo-1521737711867-e3b97375f902",
+      "date": "2027-04-08T18:00:00",
+      "location": "STARTPLATZ Cologne",
+      "category": "networking",
+      "price": 10,
+      "maxParticipants": 80,
+      "availableSpots": 31
+    },
+    {
+      "id": "7",
+      "title": "Accessible Web Development Seminar",
+      "description": "Learn the foundations of accessible interfaces, semantic HTML, keyboard navigation and WCAG guidelines.",
+      "image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d",
+      "date": "2027-04-16T16:00:00",
+      "location": "Online",
+      "category": "seminar",
+      "price": 0,
+      "maxParticipants": 150,
+      "availableSpots": 103
+    },
+    {
+      "id": "8",
+      "title": "UX and Frontend Conference",
+      "description": "Designers and developers discuss user experience, design systems and collaboration in product teams.",
+      "image": "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+      "date": "2027-05-04T10:00:00",
+      "location": "Messe Frankfurt",
+      "category": "conference",
+      "price": 129,
+      "maxParticipants": 350,
+      "availableSpots": 174
+    },
+    {
+      "id": "9",
+      "title": "React Testing Workshop",
+      "description": "Practice component testing with Vitest and React Testing Library using realistic application scenarios.",
+      "image": "https://images.unsplash.com/photo-1552664730-d307ca884978",
+      "date": "2027-05-15T09:30:00",
+      "location": "TechSpace Düsseldorf",
+      "category": "workshop",
+      "price": 99,
+      "maxParticipants": 24,
+      "availableSpots": 6
+    },
+    {
+      "id": "10",
+      "title": "Junior Developer Career Day",
+      "description": "A practical seminar about applications, technical interviews and the first months in a development team.",
+      "image": "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+      "date": "2027-05-27T14:00:00",
+      "location": "Leipzig Digital Campus",
+      "category": "seminar",
+      "price": 20,
+      "maxParticipants": 90,
+      "availableSpots": 48
+    },
+    {
+      "id": "11",
+      "title": "Open Source Community Meetup",
+      "description": "Connect with open source maintainers, discover beginner-friendly projects and find new collaborators.",
+      "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4",
+      "date": "2027-06-03T18:30:00",
+      "location": "Impact Hub Dresden",
+      "category": "networking",
+      "price": 0,
+      "maxParticipants": 70,
+      "availableSpots": 38
+    },
+    {
+      "id": "12",
+      "title": "Modern CSS Workshop",
+      "description": "Build responsive layouts with Grid, Flexbox, container queries and modern CSS architecture.",
+      "image": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8",
+      "date": "2027-06-18T10:00:00",
+      "location": "Bremen Innovation Lab",
+      "category": "workshop",
+      "price": 69,
+      "maxParticipants": 28,
+      "availableSpots": 17
+    },
+    {
+      "id": "13",
+      "title": "AI for Web Developers Conference",
+      "description": "Explore practical uses of artificial intelligence in web products, developer tools and user interfaces.",
+      "image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
+      "date": "2027-07-02T09:00:00",
+      "location": "Hannover Convention Center",
+      "category": "conference",
+      "price": 149,
+      "maxParticipants": 400,
+      "availableSpots": 226
+    },
+    {
+      "id": "14",
+      "title": "Freelancing for Developers Seminar",
+      "description": "An introduction to pricing, client communication, contracts and planning a sustainable freelance career.",
+      "image": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
+      "date": "2027-07-15T17:30:00",
+      "location": "Online",
+      "category": "seminar",
+      "price": 25,
+      "maxParticipants": 120,
+      "availableSpots": 75
+    },
+    {
+      "id": "15",
+      "title": "Summer Developer Meetup",
+      "description": "A relaxed summer meetup with lightning talks, project showcases and networking for local developers.",
+      "image": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678",
+      "date": "2027-07-30T18:00:00",
+      "location": "Hamburg Harbor Hub",
+      "category": "networking",
+      "price": 12,
+      "maxParticipants": 140,
+      "availableSpots": 92
+    }
+  ],
+  "bookings": [
+    {
+      "eventId": "2",
+      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
+      "createdAt": "2026-12-06T21:22:20.264Z",
+      "id": "TEs3iPGqjo0"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
