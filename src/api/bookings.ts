@@ -61,3 +61,18 @@ export async function getUserBookings(userId: string): Promise<Booking[]> {
 
   return bookings.filter((booking) => booking.userId === userId);
 }
+
+export async function cancelBooking(
+  booking: Booking,
+  event: Event,
+): Promise<void> {
+  const response = await fetch(`${API_URL}/bookings/${booking.id}`, {
+    method: "DELETE",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to cancel booking");
+  }
+
+  await updateAvailableSpots(event.id, event.availableSpots + 1);
+}

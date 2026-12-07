@@ -59,9 +59,18 @@ function EventsPage() {
   return (
     <main className="min-h-screen px-4 pb-16 pt-8 sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <section className="relative mb-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-700 via-violet-600 to-fuchsia-500 px-6 py-12 text-white shadow-2xl shadow-indigo-200 sm:px-12 sm:py-16">
-          <div className="absolute -right-16 -top-20 size-72 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-28 left-1/3 size-64 rounded-full bg-pink-300/20 blur-3xl" />
+        <section
+          className="relative mb-8 overflow-hidden rounded-[2rem] border border-violet-400/25 bg-cover bg-center px-6 py-12 text-white shadow-[0_0_45px_rgba(124,58,237,0.2)] sm:px-12 sm:py-16"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=85')",
+          }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-indigo-950/90 to-violet-950/55" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/20" />
+          <div className="absolute -right-16 -top-20 size-72 rounded-full bg-violet-500/25 blur-3xl" />
+          <div className="absolute -bottom-28 left-1/3 size-64 rounded-full bg-indigo-400/15 blur-3xl" />
+          <div className="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l from-fuchsia-500/10 to-transparent" />
           <div className="relative max-w-2xl">
             <span className="mb-4 inline-flex rounded-full border border-white/30 bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
               Find your next experience
@@ -76,9 +85,9 @@ function EventsPage() {
           </div>
         </section>
 
-        <div className="mb-10 grid gap-4 rounded-3xl border border-white/80 bg-white/85 p-5 shadow-xl shadow-slate-200/70 backdrop-blur md:grid-cols-3">
+        <div className="mb-10 grid gap-4 rounded-3xl border border-violet-400/20 bg-slate-900/80 p-5 text-slate-100 shadow-2xl shadow-black/30 backdrop-blur-xl md:grid-cols-3">
           <label className="form-control">
-            <span className="label-text mb-2">Search</span>
+            <span className="label-text mb-2 text-slate-300">Search</span>
 
             <input
               ref={searchInputRef}
@@ -86,19 +95,19 @@ function EventsPage() {
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search events..."
-              className="input input-bordered w-full rounded-xl border-slate-200 bg-slate-50 focus:border-indigo-400 focus:outline-none"
+              className="input input-bordered w-full rounded-xl border-white/10 bg-white/5 text-slate-100 placeholder:text-slate-500 focus:border-violet-400 focus:outline-none"
             />
           </label>
 
           <label className="form-control">
-            <span className="label-text mb-2">Category</span>
+            <span className="label-text mb-2 text-slate-300">Category</span>
 
             <select
               value={category}
               onChange={(event) =>
                 setCategory(event.target.value as CategoryFilter)
               }
-              className="select select-bordered w-full rounded-xl border-slate-200 bg-slate-50 focus:border-indigo-400 focus:outline-none"
+              className="select select-bordered w-full rounded-xl border-white/10 bg-slate-800 text-slate-100 focus:border-violet-400 focus:outline-none"
             >
               <option value="all">All categories</option>
               <option value="conference">Conference</option>
@@ -109,12 +118,12 @@ function EventsPage() {
           </label>
 
           <label className="form-control">
-            <span className="label-text mb-2">Sort by</span>
+            <span className="label-text mb-2 text-slate-300">Sort by</span>
 
             <select
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value as SortOption)}
-              className="select select-bordered w-full rounded-xl border-slate-200 bg-slate-50 focus:border-indigo-400 focus:outline-none"
+              className="select select-bordered w-full rounded-xl border-white/10 bg-slate-800 text-slate-100 focus:border-violet-400 focus:outline-none"
             >
               <option value="date">Date</option>
               <option value="price-low">Price: low to high</option>
@@ -124,7 +133,7 @@ function EventsPage() {
         </div>
 
         {visibleEvents.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-3xl border border-slate-200 bg-white p-12 text-center shadow-sm">
+          <div className="flex flex-col items-center gap-4 rounded-3xl border border-white/15 bg-white p-12 text-center text-slate-900 shadow-2xl shadow-black/30">
             <span className="text-5xl">🔎</span>
             <p className="text-lg font-semibold">No events match your search.</p>
 

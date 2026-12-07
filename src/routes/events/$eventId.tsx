@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEvent } from "../../hooks/useEvent";
 import { SignInButton, useUser } from "@clerk/react";
 import { useBookEvent } from "../../hooks/useBookEvent";
+import { useBookings } from "../../hooks/useBookings";
+import { useCancelBooking } from "../../hooks/useCancelBooking";
 
 export const Route = createFileRoute("/events/$eventId")({
   component: EventDetailsPage,
@@ -12,6 +14,8 @@ function EventDetailsPage() {
   const { data: event, isPending, isError, error } = useEvent(eventId);
   const { user, isSignedIn } = useUser();
   const bookingMutation = useBookEvent();
+  const bookingsQuery = useBookings(user?.id);
+  const cancelMutation = useCancelBooking(user?.id ?? "");
 
   if (isPending) {
     return (
@@ -38,6 +42,10 @@ function EventDetailsPage() {
     );
   }
 
+  const userBooking = bookingsQuery.data?.find(
+    (booking) => booking.eventId === event.id,
+  );
+
   return (
     <main className="min-h-screen px-4 py-10">
       <div className="mx-auto max-w-4xl">
@@ -48,7 +56,7 @@ function EventDetailsPage() {
           ← Back to events
         </Link>
 
-        <article className="card overflow-hidden rounded-[2rem] border border-white/80 bg-white shadow-2xl shadow-indigo-200/50">
+        <article className="card overflow-hidden rounded-[2rem] border border-violet-400/30 bg-gradient-to-b from-slate-800/95 to-slate-950/95 text-slate-100 shadow-[0_0_45px_rgba(124,58,237,0.28)] backdrop-blur">
             <figure className="relative">
               <img
                 src={`${event.image}?auto=format&fit=crop&w=1200&q=80`}
@@ -56,21 +64,21 @@ function EventDetailsPage() {
                 className="h-72 w-full object-cover sm:h-96"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-              <span className="badge absolute bottom-6 left-6 border-0 bg-white/90 font-semibold capitalize text-indigo-700">
+              <span className="badge absolute bottom-6 left-6 border border-violet-300/30 bg-slate-950/80 font-semibold capitalize text-violet-200 backdrop-blur">
                 {event.category}
               </span>
             </figure>
 
             <div className="card-body gap-5 p-6 sm:p-10">
-              <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-5xl">
+              <h1 className="text-3xl font-black tracking-tight text-white sm:text-5xl">
                 {event.title}
               </h1>
 
-              <p className="text-lg leading-relaxed text-slate-600">
+              <p className="text-lg leading-relaxed text-slate-300">
                 {event.description}
               </p>
 
-              <div className="grid gap-3 rounded-2xl bg-slate-50 p-5 sm:grid-cols-2">
+              <div className="grid gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 text-slate-300 sm:grid-cols-2">
                 <p>
                   <strong>Date:</strong>{" "}
                   {new Date(event.date).toLocaleString("de-DE")}
@@ -85,12 +93,18 @@ function EventDetailsPage() {
                   {event.price === 0 ? "Free" : `${event.price} €`}
                 </p>
 
-                <p>
+                <p
+                  className={
+                    event.availableSpots === 0
+                      ? "text-rose-400"
+                      : "text-emerald-300"
+                  }
+                >
                   <strong>Available places:</strong> {event.availableSpots}
                 </p>
               </div>
 
-              <div className="mt-4 flex flex-col gap-4 border-t border-slate-100 pt-6">
+              <div className="mt-4 flex flex-col gap-4 border-t border-white/10 pt-6">
                 <div className="flex justify-end">
                 {!isSignedIn ? (
                   <SignInButton mode="modal">
@@ -101,6 +115,26 @@ function EventDetailsPage() {
                       Sign in to book
                     </button>
                   </SignInButton>
+                ) : bookingsQuery.isPending ? (
+                  <button type="button" className="btn rounded-full" disabled>
+                    Checking booking...
+                  </button>
+                ) : userBooking ? (
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-error rounded-full px-7"
+                    disabled={cancelMutation.isPending}
+                    onClick={() =>
+                      cancelMutation.mutate({
+                        booking: userBooking,
+                        event,
+                      })
+                    }
+                  >
+                    {cancelMutation.isPending
+                      ? "Cancelling..."
+                      : "Cancel booking"}
+                  </button>
                 ) : (
                   <button
                     type="button"
@@ -161,6 +195,26 @@ function EventDetailsPage() {
                           : "Booking failed"}
                       </p>
                     </div>
+                  </div>
+                )}
+
+                {cancelMutation.isSuccess && (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border border-violet-300/30 bg-violet-500/10 px-5 py-4 text-violet-200"
+                  >
+                    Booking cancelled successfully.
+                  </div>
+                )}
+
+                {cancelMutation.isError && (
+                  <div
+                    role="alert"
+                    className="rounded-2xl border border-rose-300/30 bg-rose-500/10 px-5 py-4 text-rose-200"
+                  >
+                    {cancelMutation.error instanceof Error
+                      ? cancelMutation.error.message
+                      : "Cancellation failed"}
                   </div>
                 )}
               </div>

@@ -21,7 +21,7 @@ export const Route = createRootRoute({
 function RootLayout() {
   return (
     <>
-      <header className="navbar sticky top-0 z-50 border-b border-white/60 bg-white/80 px-4 shadow-sm backdrop-blur-xl sm:px-8">
+      <header className="navbar sticky top-0 z-50 border-b border-violet-400/20 bg-slate-950/75 px-4 text-slate-100 shadow-lg shadow-black/20 backdrop-blur-xl sm:px-8">
         <div className="mx-auto flex w-full max-w-7xl items-center">
           <div className="flex-1">
             <Link
@@ -38,13 +38,13 @@ function RootLayout() {
           <nav className="flex items-center gap-1">
             <Link
               to="/"
-              className="btn btn-ghost btn-sm rounded-full [&.active]:bg-indigo-100 [&.active]:text-indigo-700"
+              className="btn btn-ghost btn-sm rounded-full text-slate-200 hover:bg-white/10 [&.active]:bg-violet-500/20 [&.active]:text-violet-300"
             >
               Events
             </Link>
             <Link
               to="/dashboard"
-              className="btn btn-ghost btn-sm rounded-full [&.active]:bg-indigo-100 [&.active]:text-indigo-700"
+              className="btn btn-ghost btn-sm rounded-full text-slate-200 hover:bg-white/10 [&.active]:bg-violet-500/20 [&.active]:text-violet-300"
             >
               Dashboard
             </Link>
@@ -53,7 +53,7 @@ function RootLayout() {
         <nav className="ml-2 flex items-center gap-2">
           <Show when="signed-out">
             <SignInButton mode="modal">
-              <button type="button" className="btn btn-ghost">
+              <button type="button" className="btn btn-ghost text-slate-200">
                 Sign in
               </button>
             </SignInButton>

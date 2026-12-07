@@ -4,13 +4,13 @@
       "id": "1",
       "title": "React Conference Berlin",
       "description": "A conference for React developers with talks about modern frontend development.",
-      "image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87",
+      "image": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30",
       "date": "2027-01-20T10:00:00",
       "location": "Berlin Congress Center",
       "category": "conference",
       "price": 49,
       "maxParticipants": 200,
-      "availableSpots": 85
+      "availableSpots": 84
     },
     {
       "id": "2",
@@ -58,7 +58,7 @@
       "category": "workshop",
       "price": 89,
       "maxParticipants": 25,
-      "availableSpots": 8
+      "availableSpots": 9
     },
     {
       "id": "6",
@@ -82,7 +82,7 @@
       "category": "seminar",
       "price": 0,
       "maxParticipants": 150,
-      "availableSpots": 103
+      "availableSpots": 102
     },
     {
       "id": "8",
@@ -183,22 +183,28 @@
   ],
   "bookings": [
     {
-      "eventId": "2",
-      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
-      "createdAt": "2026-12-06T21:22:20.264Z",
-      "id": "TEs3iPGqjo0"
-    },
-    {
-      "eventId": "5",
-      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
-      "createdAt": "2026-12-07T08:56:05.625Z",
-      "id": "22GfyMEuD0w"
-    },
-    {
       "eventId": "12",
       "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
       "createdAt": "2026-12-07T09:26:30.851Z",
       "id": "KIfm_4IcS-E"
+    },
+    {
+      "eventId": "7",
+      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
+      "createdAt": "2026-12-07T09:51:31.215Z",
+      "id": "TPLkhtsJ6w4"
+    },
+    {
+      "eventId": "1",
+      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
+      "createdAt": "2026-12-07T10:01:25.437Z",
+      "id": "79VXloJ8zHc"
+    },
+    {
+      "eventId": "2",
+      "userId": "user_3N72vjeQMluffR2U4aNfPPykjdR",
+      "createdAt": "2026-12-07T10:06:07.078Z",
+      "id": "Ol4mZ9iw4Z4"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

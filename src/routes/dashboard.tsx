@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useBookings } from "../hooks/useBookings";
 import { useEvents } from "../hooks/useEvents";
 import { EventCard } from "../components/EventCard";
+import { useCancelBooking } from "../hooks/useCancelBooking";
 
 export const Route = createFileRoute("/dashboard")({
   component: DashboardPage,
@@ -12,6 +13,7 @@ function DashboardPage() {
   const { user, isLoaded, isSignedIn } = useUser();
   const bookingsQuery = useBookings(user?.id);
   const eventsQuery = useEvents();
+  const cancelMutation = useCancelBooking(user?.id ?? "");
 
   if (!isLoaded) {
     return (
@@ -33,6 +35,14 @@ function DashboardPage() {
             </button>
           </SignInButton>
         </div>
+
+        {cancelMutation.isError && (
+          <div role="alert" className="alert alert-error mb-6">
+            {cancelMutation.error instanceof Error
+              ? cancelMutation.error.message
+              : "Cancellation failed"}
+          </div>
+        )}
       </main>
     );
   }
@@ -74,7 +84,7 @@ function DashboardPage() {
         </div>
 
         {bookings.length === 0 ? (
-          <div className="rounded-3xl border border-white/80 bg-white p-12 text-center shadow-xl shadow-slate-200/70">
+          <div className="rounded-3xl border border-white/20 bg-white p-12 text-center text-slate-900 shadow-2xl shadow-black/30">
             <span className="text-5xl">🎟️</span>
             <p className="mt-4 text-xl font-bold">You have no bookings yet.</p>
             <p className="mt-2 text-slate-500">
@@ -99,7 +109,28 @@ function DashboardPage() {
                 return null;
               }
 
-              return <EventCard key={booking.id} event={event} />;
+              const isCancelling =
+                cancelMutation.isPending &&
+                cancelMutation.variables.booking.id === booking.id;
+
+              return (
+                <EventCard
+                  key={booking.id}
+                  event={event}
+                  actions={
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-error rounded-full"
+                      disabled={cancelMutation.isPending}
+                      onClick={() =>
+                        cancelMutation.mutate({ booking, event })
+                      }
+                    >
+                      {isCancelling ? "Cancelling..." : "Cancel booking"}
+                    </button>
+                  }
+                />
+              );
             })}
           </div>
         )}
