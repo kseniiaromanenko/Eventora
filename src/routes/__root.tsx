@@ -21,21 +21,36 @@ export const Route = createRootRoute({
 function RootLayout() {
   return (
     <>
-      <header className="navbar bg-base-100 px-4 shadow-sm sm:px-8">
-        <div className="mx-auto flex w-full max-w-7xl">
+      <header className="navbar sticky top-0 z-50 border-b border-white/60 bg-white/80 px-4 shadow-sm backdrop-blur-xl sm:px-8">
+        <div className="mx-auto flex w-full max-w-7xl items-center">
           <div className="flex-1">
-            <Link to="/" className="text-2xl font-bold text-primary">
-              Eventora
+            <Link
+              to="/"
+              className="flex items-center gap-2 text-2xl font-black tracking-tight text-indigo-700"
+            >
+              <span className="grid size-9 place-items-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-500 text-base text-white shadow-lg shadow-indigo-200">
+                E
+              </span>
+              <span className="hidden sm:inline">Eventora</span>
             </Link>
           </div>
 
-          <nav>
-            <Link to="/" className="btn btn-ghost [&.active]:btn-active">
+          <nav className="flex items-center gap-1">
+            <Link
+              to="/"
+              className="btn btn-ghost btn-sm rounded-full [&.active]:bg-indigo-100 [&.active]:text-indigo-700"
+            >
               Events
+            </Link>
+            <Link
+              to="/dashboard"
+              className="btn btn-ghost btn-sm rounded-full [&.active]:bg-indigo-100 [&.active]:text-indigo-700"
+            >
+              Dashboard
             </Link>
           </nav>
         </div>
-        <nav className="flex items-center gap-2">
+        <nav className="ml-2 flex items-center gap-2">
           <Show when="signed-out">
             <SignInButton mode="modal">
               <button type="button" className="btn btn-ghost">
@@ -44,7 +59,10 @@ function RootLayout() {
             </SignInButton>
 
             <SignUpButton mode="modal">
-              <button type="button" className="btn btn-primary">
+              <button
+                type="button"
+                className="btn btn-primary btn-sm rounded-full border-0 bg-gradient-to-r from-indigo-600 to-violet-600"
+              >
                 Sign up
               </button>
             </SignUpButton>

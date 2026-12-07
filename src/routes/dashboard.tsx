@@ -13,7 +13,7 @@ function DashboardPage() {
   const bookingsQuery = useBookings(user?.id);
   const eventsQuery = useEvents();
 
-  if (!isLoaded || bookingsQuery.isPending || eventsQuery.isPending) {
+  if (!isLoaded) {
     return (
       <main className="grid min-h-screen place-items-center">
         <span className="loading loading-spinner loading-lg" />
@@ -37,6 +37,14 @@ function DashboardPage() {
     );
   }
 
+  if (bookingsQuery.isPending || eventsQuery.isPending) {
+    return (
+      <main className="grid min-h-screen place-items-center">
+        <span className="loading loading-spinner loading-lg text-indigo-600" />
+      </main>
+    );
+  }
+
   if (bookingsQuery.isError || eventsQuery.isError) {
     return (
       <main className="grid min-h-screen place-items-center">
@@ -51,15 +59,32 @@ function DashboardPage() {
   const events = eventsQuery.data;
 
   return (
-    <main className="min-h-screen bg-base-200 px-4 py-10">
+    <main className="min-h-screen px-4 py-12">
       <div className="mx-auto max-w-5xl">
-        <h1 className="text-3xl font-bold">My bookings</h1>
+        <div className="mb-8 rounded-[2rem] bg-gradient-to-r from-slate-900 to-indigo-900 p-8 text-white shadow-xl sm:p-10">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-indigo-300">
+            Personal area
+          </span>
+          <h1 className="mt-2 text-4xl font-black tracking-tight">
+            My bookings
+          </h1>
+          <p className="mt-2 text-slate-300">
+            Everything you are looking forward to, all in one place.
+          </p>
+        </div>
 
         {bookings.length === 0 ? (
-          <div className="mt-8 text-center">
-            <p>You have no bookings yet.</p>
+          <div className="rounded-3xl border border-white/80 bg-white p-12 text-center shadow-xl shadow-slate-200/70">
+            <span className="text-5xl">🎟️</span>
+            <p className="mt-4 text-xl font-bold">You have no bookings yet.</p>
+            <p className="mt-2 text-slate-500">
+              Explore upcoming events and reserve your first place.
+            </p>
 
-            <Link to="/" className="btn btn-primary mt-4">
+            <Link
+              to="/"
+              className="btn mt-6 rounded-full border-0 bg-gradient-to-r from-indigo-600 to-violet-600 px-7 text-white"
+            >
               Browse events
             </Link>
           </div>
